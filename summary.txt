@@ -1,0 +1,150 @@
+====================================================
+PROJECT: PALINDROME CHECKER USING RECURSION
+====================================================
+
+OBJECTIVE
+----------------------------------------------------
+The goal of this project is to determine whether a
+word is a palindrome using a recursive algorithm.
+
+A palindrome is a word that can be read the same
+from left to right and from right to left.
+
+Examples:
+- radar
+- kayak
+- gag
+- php
+- level
+
+Non-palindrome examples:
+- hello
+- world
+- typescript
+
+====================================================
+RECURSIVE PRINCIPLE
+----------------------------------------------------
+
+A word is a palindrome if:
+
+1. The first character is equal to the last character.
+2. The remaining middle part is also a palindrome.
+
+Example:
+
+radar
+
+r == r  -> check "ada"
+a == a  -> check "d"
+"d" has one character -> palindrome
+
+Result: true
+
+====================================================
+BASE CASE (STOP CONDITION)
+----------------------------------------------------
+
+The recursion stops when:
+
+- The word is empty ("")
+OR
+- The word contains only one character
+
+In both cases, the function returns true because
+an empty word and a single character are always
+palindromes.
+
+====================================================
+VERSION 1: SUBSTRING APPROACH
+----------------------------------------------------
+
+Algorithm:
+
+1. Compare first and last characters.
+2. If different -> return false.
+3. If equal -> create the middle substring.
+4. Call the function recursively on the substring.
+
+Example:
+
+isPalindrome("radar")
+    -> isPalindrome("ada")
+        -> isPalindrome("d")
+            -> true
+
+Advantages:
+- Easy to understand.
+- Good for learning recursion.
+
+Disadvantages:
+- Creates a new string at each recursive call.
+- Uses more memory.
+
+Complexity:
+- Time: O(n)
+- Space: O(n)
+
+====================================================
+VERSION 2: INDEX APPROACH
+----------------------------------------------------
+
+Algorithm:
+
+Instead of creating new substrings, use two indices:
+
+left  -> starts at beginning
+right -> starts at end
+
+Compare:
+
+word[left]
+word[right]
+
+If equal:
+    left++
+    right--
+
+Call recursively.
+
+Advantages:
+- More efficient.
+- No new strings created.
+- Preferred in professional code.
+
+Complexity:
+- Time: O(n)
+- Space: O(n) because of recursion stack
+
+
+
+====================================================
+EXPECTED RESULTS
+----------------------------------------------------
+
+isPalindrome("radar")  -> true
+isPalindrome("kayak")  -> true
+isPalindrome("gag")    -> true
+isPalindrome("php")    -> true
+isPalindrome("hello")  -> false
+
+====================================================
+CONCLUSION
+----------------------------------------------------
+
+This project demonstrates the use of recursion to
+solve the palindrome problem.
+
+Key concepts learned:
+
+- Recursive thinking
+- Base cases
+- Recursive calls
+- String manipulation
+- Index-based optimization
+- TypeScript function design
+
+The index-based version is generally preferred
+because it is more memory efficient while keeping
+the same recursive logic.
+====================================================
